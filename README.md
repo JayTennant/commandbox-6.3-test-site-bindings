@@ -23,4 +23,4 @@ This seems to indicate that the first HTTP binding in the list is not being resp
 
 ## Follow up in the community
 This issue has been reported in the CommandBox community forums:
-- (Link to forum post when available)
+- https://community.ortussolutions.com/t/multi-site-bindings-are-not-working-as-expected/11005
