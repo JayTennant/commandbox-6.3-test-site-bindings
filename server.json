@@ -1,0 +1,49 @@
+{
+  "name" : "${APPNAME}",
+  "openBrowser" : false,
+  "trayEnable" : false,
+  "profile" : "${ENVIRONMENT}",
+  "jvm" : {
+    "heapSize" : "512",
+    "javaVersion" : "openjdk21_jre",
+    "args" : "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=8888"
+  },
+  "sites" : {
+    "site_a" : {
+      "webroot" : "sites/a",
+      "bindings" : {
+        "HTTP" : {
+          "listen" : "${SITE_A_PORT}"
+        },
+        "SSL" : {
+          "listen" : "${SITE_A_SSL_PORT}"
+        }
+      }
+    },
+    "site_b" : {
+      "webroot" : "sites/b",
+      "bindings" : {
+        "HTTP" : {
+          "listen" : "${SITE_B_PORT}"
+        },
+        "SSL" : {
+          "listen" : "${SITE_B_SSL_PORT}"
+        }
+      }
+    },
+    "site_c" : {
+      "webroot" : "sites/c",
+      "bindings" : {
+        "HTTP" : {
+          "listen" : "${SITE_C_PORT}"
+        },
+        "SSL" : {
+          "listen" : "${SITE_C_SSL_PORT}"
+        }
+      }
+    }
+  },
+  "app" : {
+    "cfengine" : "lucee@7.0.1.100"
+  }
+}
