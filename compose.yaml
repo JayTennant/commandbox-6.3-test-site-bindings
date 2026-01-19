@@ -1,22 +1,24 @@
 name: test-site-bindings
 services:
   app:
-    image: ortussolutions/commandbox:lucee7
+    image: ortussolutions/commandbox:latest
     environment:
-      APPNAME: Test Site Bindings
-      ENVIRONMENT: development
-      SITE_A_PORT: 8080
-      SITE_B_PORT: 8081
-      SITE_C_PORT: 8082
-      SITE_A_SSL_PORT: 8443
-      SITE_B_SSL_PORT: 8444
-      SITE_C_SSL_PORT: 8445
+      APPNAME: ${APPNAME}
+      ENVIRONMENT: ${ENVIRONMENT}
+      PORT: 9080 # Not used (incompatible with multiple site bindings), assign dummy value to prevent binding conflicts
+      SSL_PORT: 9443 # Not used (incompatible with multiple site bindings), assign dummy value to prevent binding conflicts
+      SITE_A_PORT: ${SITE_A_PORT}
+      SITE_B_PORT: ${SITE_B_PORT}
+      SITE_C_PORT: ${SITE_C_PORT}
+      SITE_A_SSL_PORT: ${SITE_A_SSL_PORT}
+      SITE_B_SSL_PORT: ${SITE_B_SSL_PORT}
+      SITE_C_SSL_PORT: ${SITE_C_SSL_PORT}
     ports:
-      - "8080:8080"
-      - "8081:8081"
-      - "8082:8082"
-      - "8443:8443"
-      - "8444:8444"
-      - "8445:8445"
+      - ${SITE_A_PORT}:8080
+      - ${SITE_B_PORT}:8081
+      - ${SITE_C_PORT}:8082
+      - ${SITE_A_SSL_PORT}:8443
+      - ${SITE_B_SSL_PORT}:8444
+      - ${SITE_C_SSL_PORT}:8445
     volumes:
       - ./:/app

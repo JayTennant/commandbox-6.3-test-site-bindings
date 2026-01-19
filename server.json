@@ -1,8 +1,8 @@
 {
-  "name" : "${APPNAME}",
+  "name" : "${APPNAME:Test Site Bindings}",
   "openBrowser" : false,
   "trayEnable" : false,
-  "profile" : "${ENVIRONMENT}",
+  "profile" : "${ENVIRONMENT:development}",
   "jvm" : {
     "heapSize" : "512",
     "javaVersion" : "openjdk21_jre",
@@ -13,10 +13,10 @@
       "webroot" : "sites/a",
       "bindings" : {
         "HTTP" : {
-          "listen" : "${SITE_A_PORT}"
+          "listen" : "8080"
         },
         "SSL" : {
-          "listen" : "${SITE_A_SSL_PORT}"
+          "listen" : "8443"
         }
       }
     },
@@ -24,10 +24,10 @@
       "webroot" : "sites/b",
       "bindings" : {
         "HTTP" : {
-          "listen" : "${SITE_B_PORT}"
+          "listen" : "8081"
         },
         "SSL" : {
-          "listen" : "${SITE_B_SSL_PORT}"
+          "listen" : "8444"
         }
       }
     },
@@ -35,10 +35,10 @@
       "webroot" : "sites/c",
       "bindings" : {
         "HTTP" : {
-          "listen" : "${SITE_C_PORT}"
+          "listen" : "8082"
         },
         "SSL" : {
-          "listen" : "${SITE_C_SSL_PORT}"
+          "listen" : "8445"
         }
       }
     }
